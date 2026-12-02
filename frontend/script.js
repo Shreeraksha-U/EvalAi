@@ -375,9 +375,8 @@ Return this exact JSON:
 
     } else {
 
-      /*
-       * Extract student answer from uploaded file.
-       */
+       // Extract student answer from uploaded file.
+       
       if (!studentText && files.student) {
 
         if (files.student.type.includes('text')) {
@@ -387,10 +386,8 @@ Return this exact JSON:
         }
       }
 
-
-      /*
-       * Extract model answer from uploaded file.
-       */
+      // Extract model answer from uploaded file.
+      
       if (!modelText && files.model) {
 
         if (files.model.type.includes('text')) {
@@ -399,11 +396,8 @@ Return this exact JSON:
           modelText = await extractText(files.model);
         }
       }
-
-
-      /*
-       * Compare the extracted answers.
-       */
+       //Compare the extracted answers.
+      
       result = await callAPI(
         buildPrompt(studentText, modelText, totalM)
       );
